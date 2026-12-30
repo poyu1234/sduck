@@ -108,26 +108,26 @@ The advisor runs your local Claude Code CLI. It looks the answer up with Sduck's
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     UI["Web app<br>React + TypeScript"]
     subgraph local["Your machine"]
         GW["API gateway<br>Vite plugin on Node.js"]
-        DB[("sduck.db<br>SQLite")]
         CACHE[("Market cache<br>SQLite")]
-        MCP["MCP server"]
+        DB[("sduck.db<br>SQLite")]
         CC["Claude Code CLI"]
+        MCP["MCP server"]
     end
-    SRC["Market data<br>TWSE, TPEx, Finnhub, Nasdaq,<br>Yahoo!ファイナンス, FRED ..."]
+    SRC["Market data<br>TWSE, Finnhub, Nasdaq ..."]
     AI["Claude / Gemini<br>optional"]
     UI <--> GW
-    GW <--> DB
     GW <--> CACHE
-    GW -- "ticker symbols only" --> SRC
+    GW <--> DB
     GW -- "advisor chat" --> CC
     CC -- "read-only tools" --> MCP
-    CC -- "question + looked-up data" --> AI
-    GW -- "Gemini requests" --> AI
     MCP <--> DB
+    GW -- "ticker symbols only" --> SRC
+    GW -- "Gemini requests" --> AI
+    CC -- "question + looked-up data" --> AI
 ```
 
 - **Gateway:** one queue per upstream host with priorities and cooldowns. When a source fails, the next one is tried or the last good copy is shown.
@@ -145,6 +145,8 @@ flowchart LR
 ## Getting started
 
 ```bash
+git clone https://github.com/poyu1234/sduck.git
+cd sduck
 npm install
 cp .env.local.example .env.local   # optional: add API keys
 npm run dev
