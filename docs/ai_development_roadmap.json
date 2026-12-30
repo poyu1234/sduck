@@ -1,0 +1,345 @@
+{
+  "overview": {
+    "total_phases": 5,
+    "estimated_duration": "12-16 weeks",
+    "development_approach": "Agile with 2-week sprints",
+    "ai_agent_considerations": [
+      "Clear, modular task breakdown for AI agents",
+      "Comprehensive documentation for each component",
+      "Testable, isolated features",
+      "Well-defined interfaces between modules"
+    ]
+  },
+  "phase_1_foundation": {
+    "title": "Project Scaffolding & Core Data Models",
+    "duration": "2-3 weeks",
+    "primary_objectives": [
+      "Set up modular Xcode project structure",
+      "Implement SwiftData core entities",
+      "Create base MVVM architecture",
+      "Establish testing framework"
+    ],
+    "tasks": {
+      "week_1": {
+        "project_setup": [
+          "Initialize Xcode project with SwiftUI + SwiftData",
+          "Configure folder structure according to clean architecture",
+          "Set up dependency injection container",
+          "Configure SwiftLint and code formatting rules",
+          "Create base protocols for all service layers"
+        ],
+        "deliverables": [
+          "Compiling Xcode project with basic navigation",
+          "DIContainer.swift with service registration",
+          "Base protocol definitions for all major services"
+        ]
+      },
+      "week_2": {
+        "data_models": [
+          "Implement PortfolioAsset SwiftData model with relationships",
+          "Create Transaction entity with full transaction lifecycle",
+          "Build PortfolioSnapshot for historical tracking",
+          "Implement PriceSnapshot for market data storage",
+          "Add UserTag entity for custom categorization"
+        ],
+        "deliverables": [
+          "Complete SwiftData schema with migrations",
+          "Unit tests for all data model relationships",
+          "Sample data seeding for development"
+        ]
+      },
+      "week_3_buffer": {
+        "validation_testing": [
+          "Comprehensive unit tests for data models",
+          "SwiftData relationship validation",
+          "Migration testing for schema changes",
+          "Performance testing with large datasets"
+        ]
+      }
+    },
+    "success_criteria": [
+      "All data models persist correctly in SwiftData",
+      "Relationships work properly with cascade deletes",
+      "Migration system handles schema updates",
+      "100% test coverage for data layer"
+    ]
+  },
+  "phase_2_transaction_engine": {
+    "title": "Transaction Logic & Core Business Rules",
+    "duration": "3-4 weeks",
+    "primary_objectives": [
+      "Build transaction entry and validation system",
+      "Implement portfolio calculation engine",
+      "Create transaction import/export functionality",
+      "Develop core business logic for position tracking"
+    ],
+    "tasks": {
+      "week_1": {
+        "transaction_viewmodel": [
+          "Create TransactionEntryViewModel with form validation",
+          "Implement real-time total cost calculations",
+          "Add transaction type-specific logic (buy/sell/dividend)",
+          "Build ticker symbol validation and search integration",
+          "Create transaction duplicate detection logic"
+        ],
+        "deliverables": [
+          "Working transaction entry form with validation",
+          "TransactionEntryViewModel with @Published properties",
+          "Input validation with user-friendly error messages"
+        ]
+      },
+      "week_2": {
+        "business_logic": [
+          "Implement PortfolioCalculator for all metrics",
+          "Build position tracking with FIFO/LIFO options",
+          "Create realized vs unrealized gains calculations",
+          "Implement Time-Weighted Return (TWR) calculations",
+          "Add average cost basis calculations with splits"
+        ],
+        "deliverables": [
+          "PortfolioCalculator service with comprehensive metrics",
+          "Unit tests for all calculation methods",
+          "Performance benchmarks for large portfolios"
+        ]
+      },
+      "week_3": {
+        "transaction_management": [
+          "Build TransactionRepository with full CRUD operations",
+          "Implement transaction editing with recalculation logic",
+          "Create bulk transaction import from CSV",
+          "Add transaction history and audit trail",
+          "Implement transaction categorization system"
+        ],
+        "deliverables": [
+          "Complete transaction management system",
+          "CSV import/export functionality",
+          "Transaction editing with portfolio recalculation"
+        ]
+      },
+      "week_4_integration": {
+        "ui_integration": [
+          "Build TransactionEntrySheet SwiftUI view",
+          "Create transaction list view with editing capabilities",
+          "Implement SwiftUI form validation display",
+          "Add haptic feedback for user interactions",
+          "Create animated transaction confirmation flow"
+        ]
+      }
+    },
+    "success_criteria": [
+      "Users can add/edit/delete all transaction types",
+      "Portfolio calculations update automatically",
+      "CSV import handles common broker formats",
+      "All business logic has comprehensive test coverage"
+    ]
+  },
+  "phase_3_dashboard_implementation": {
+    "title": "Dashboard View & Portfolio Display",
+    "duration": "2-3 weeks",
+    "primary_objectives": [
+      "Create main dashboard with portfolio overview",
+      "Implement real-time portfolio value display",
+      "Build asset list with performance indicators",
+      "Add pull-to-refresh and background updates"
+    ],
+    "tasks": {
+      "week_1": {
+        "dashboard_viewmodel": [
+          "Create DashboardViewModel with portfolio aggregation",
+          "Implement @Published properties for reactive UI updates",
+          "Build portfolio metrics calculation (total value, daily change)",
+          "Add asset sorting and filtering logic",
+          "Create portfolio summary card data preparation"
+        ],
+        "deliverables": [
+          "DashboardViewModel with complete portfolio state",
+          "Reactive properties for automatic UI updates",
+          "Portfolio metrics with currency formatting"
+        ]
+      },
+      "week_2": {
+        "dashboard_ui": [
+          "Build DashboardView with portfolio summary header",
+          "Create AssetRowView component with P&L display",
+          "Implement pull-to-refresh for price updates",
+          "Add animated portfolio value changes",
+          "Create empty state views for new users"
+        ],
+        "deliverables": [
+          "Complete dashboard UI with animations",
+          "Responsive design for different screen sizes",
+          "Accessibility support with VoiceOver labels"
+        ]
+      },
+      "week_3_polish": {
+        "ux_enhancements": [
+          "Add haptic feedback for portfolio updates",
+          "Implement smooth loading states and skeletons",
+          "Create contextual swipe actions for assets",
+          "Add quick-add floating action button",
+          "Implement dark mode and color scheme support"
+        ]
+      }
+    },
+    "success_criteria": [
+      "Dashboard loads quickly with smooth animations",
+      "Portfolio metrics update in real-time",
+      "Pull-to-refresh provides immediate feedback",
+      "UI feels responsive and professionally polished"
+    ]
+  },
+  "phase_4_api_integration": {
+    "title": "Market Data APIs & Real-Time Updates",
+    "duration": "3-4 weeks",
+    "primary_objectives": [
+      "Integrate Alpha Vantage for US market data",
+      "Add Taiwan market data sources",
+      "Implement price caching and offline functionality",
+      "Create background update system"
+    ],
+    "tasks": {
+      "week_1": {
+        "api_services": [
+          "Create MarketDataService protocol and base implementation",
+          "Build AlphaVantageAPI service with rate limiting",
+          "Implement TWMarketDataAPI for Taiwan stocks",
+          "Create APIModels for all response types",
+          "Add comprehensive error handling and retry logic"
+        ],
+        "deliverables": [
+          "Working API services with proper error handling",
+          "Rate limiting to stay within API quotas",
+          "Mock services for testing and development"
+        ]
+      },
+      "week_2": {
+        "price_management": [
+          "Build PriceUpdateService for background updates",
+          "Implement price caching with expiration logic",
+          "Create ExchangeRateService for TWD/USD conversion",
+          "Add price validation and anomaly detection",
+          "Build ticker symbol search with autocomplete"
+        ],
+        "deliverables": [
+          "Automatic price updates during market hours",
+          "Offline functionality with cached prices",
+          "Symbol search with Taiwan and US market support"
+        ]
+      },
+      "week_3": {
+        "integration": [
+          "Connect API services to dashboard ViewModels",
+          "Implement price update notifications",
+          "Add network status monitoring",
+          "Create price alert system foundations",
+          "Build API usage analytics and monitoring"
+        ]
+      },
+      "week_4_optimization": {
+        "performance": [
+          "Optimize API call batching and caching",
+          "Implement intelligent price update scheduling",
+          "Add data compression for historical prices",
+          "Create background app refresh handling",
+          "Performance testing with large portfolios"
+        ]
+      }
+    },
+    "success_criteria": [
+      "Portfolio prices update automatically",
+      "App works offline with last known prices",
+      "API usage stays within rate limits",
+      "Symbol search provides relevant results quickly"
+    ]
+  },
+  "phase_5_analytics_charts": {
+    "title": "Advanced Analytics & Chart Visualizations",
+    "duration": "3-4 weeks",
+    "primary_objectives": [
+      "Implement Swift Charts for portfolio visualization",
+      "Build performance analytics calculations",
+      "Create interactive chart components",
+      "Add portfolio comparison and benchmarking"
+    ],
+    "tasks": {
+      "week_1": {
+        "analytics_engine": [
+          "Create PerformanceCalculator with advanced metrics",
+          "Implement Time-Weighted Return with cash flow adjustments",
+          "Build Money-Weighted Return (IRR) calculations",
+          "Add portfolio volatility and risk metrics",
+          "Create benchmark comparison logic (S&P 500, TAIEX)"
+        ],
+        "deliverables": [
+          "Comprehensive analytics engine with all metrics",
+          "Unit tests for calculation accuracy",
+          "Performance benchmarking for complex calculations"
+        ]
+      },
+      "week_2": {
+        "swift_charts_implementation": [
+          "Build PortfolioValueChart with Swift Charts",
+          "Create AssetAllocationChart with interactive segments",
+          "Implement GainsLossesChart with stacked areas",
+          "Add chart interaction handling (tap, drag, zoom)",
+          "Create chart export functionality"
+        ],
+        "deliverables": [
+          "Interactive charts with smooth animations",
+          "Chart components with configurable time ranges",
+          "Export functionality for sharing charts"
+        ]
+      },
+      "week_3": {
+        "analytics_ui": [
+          "Build AnalyticsView with tabbed chart sections",
+          "Create AnalyticsViewModel for chart data preparation",
+          "Implement chart filtering and customization options",
+          "Add performance metrics display cards",
+          "Create chart accessibility features"
+        ]
+      },
+      "week_4_advanced": {
+        "advanced_features": [
+          "Add dividend tracking and forecasting charts",
+          "Implement sector allocation analysis",
+          "Create portfolio rebalancing suggestions",
+          "Build asset correlation analysis",
+          "Add tax-loss harvesting identification"
+        ]
+      }
+    },
+    "success_criteria": [
+      "Charts render smoothly with large datasets",
+      "Interactive features work intuitively",
+      "Performance metrics are accurate and useful",
+      "Charts provide meaningful insights for investment decisions"
+    ]
+  },
+  "ai_agent_specific_guidelines": {
+    "task_isolation": [
+      "Each task should be completable independently",
+      "Clear input/output specifications for every component",
+      "Minimal dependencies between concurrent tasks",
+      "Comprehensive unit tests for validation"
+    ],
+    "documentation_requirements": [
+      "Inline code documentation for all public methods",
+      "README files for each major component",
+      "API documentation with usage examples",
+      "Architecture decision records (ADRs)"
+    ],
+    "testing_standards": [
+      "Unit tests for all business logic",
+      "Integration tests for API services",
+      "UI tests for critical user flows",
+      "Performance tests for calculation-heavy operations"
+    ],
+    "code_quality": [
+      "SwiftLint compliance for all code",
+      "Protocol-oriented design for testability",
+      "Dependency injection for loose coupling",
+      "Error handling with typed errors"
+    ]
+  }
+}

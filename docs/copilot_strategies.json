@@ -1,0 +1,39 @@
+{
+  "general_principles": {
+    "context_setting": "Always start with clear role definition and project context",
+    "incremental_development": "Break complex features into smaller, testable components",
+    "code_quality": "Request production-ready code with documentation and error handling",
+    "testing_focus": "Include unit testing considerations in every prompt",
+    "ios_specifics": "Emphasize iOS best practices, performance, and Apple guidelines"
+  },
+  "copilot_optimization_techniques": {
+    "prompt_structure": {
+      "opening": "Act as an expert iOS developer with X years of Swift/SwiftUI experience",
+      "context": "Provide specific project context and architectural requirements",
+      "requirements": "List clear, numbered requirements with success criteria",
+      "constraints": "Specify iOS version, framework versions, and performance requirements",
+      "output_format": "Describe expected code structure and documentation level"
+    },
+    "context_enhancement": {
+      "file_references": "Reference existing files and their relationships",
+      "architecture_patterns": "Specify MVVM, dependency injection, and protocol usage",
+      "apple_frameworks": "Mention specific frameworks (SwiftUI, SwiftData, Combine)",
+      "performance_requirements": "Include memory, battery, and responsiveness constraints"
+    },
+    "iterative_refinement": {
+      "initial_prompt": "Start with basic implementation request",
+      "follow_up_1": "Add error handling and edge cases",
+      "follow_up_2": "Enhance with animations and UX polish",
+      "follow_up_3": "Optimize for performance and testing",
+      "final_review": "Request comprehensive code review and improvements"
+    }
+  },
+  "example_workflow": {
+    "step_1": "Create basic SwiftUI view structure",
+    "step_2": "Add ViewModel with @Published properties",
+    "step_3": "Integrate with dependency injection",
+    "step_4": "Add animations and haptic feedback",
+    "step_5": "Include accessibility and testing support",
+    "step_6": "Optimize and document final implementation"
+  }
+}

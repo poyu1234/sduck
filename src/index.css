@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+
+/* Tailwind v4 defaults `dark:` to prefers-color-scheme; the app toggles a
+   `.dark` class on <html> instead, so bind the variant to that class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The palette is a mallard's: speculum blue for 投資, head green for 記帳,
+   feather grays with a trace of green, and bill yellow for the mark only.
+   Tailwind's own names are remapped, so `blue-*` IS the invest accent and
+   `emerald-*` the ledger one. Red / green stay Tailwind's: gains and losses. */
+@theme {
+  --font-sans: "Figtree Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+
+  --color-blue-50: #eef1fb;  --color-blue-100: #dde3f7; --color-blue-200: #bfc9ef; --color-blue-300: #97a6e3;
+  --color-blue-400: #7a8bdb; --color-blue-500: #4d60c0; --color-blue-600: #3b4ca8; --color-blue-700: #303e8a;
+  --color-blue-800: #2a356f; --color-blue-900: #262f5b; --color-blue-950: #181d3a;
+
+  --color-emerald-50: #ecf6f1;  --color-emerald-100: #d2eadf; --color-emerald-200: #a8d5c2; --color-emerald-300: #76b99f;
+  --color-emerald-400: #4fa687; --color-emerald-500: #27805f; --color-emerald-600: #1b6b50; --color-emerald-700: #175641;
+  --color-emerald-800: #154535; --color-emerald-900: #12392d; --color-emerald-950: #08201a;
+
+  --color-gray-50: #f5f7f6;  --color-gray-100: #ebeeed; --color-gray-200: #dce1df; --color-gray-300: #c3cac8;
+  --color-gray-400: #8d9794; --color-gray-500: #66716e; --color-gray-600: #495451; --color-gray-700: #2d3634;
+  --color-gray-800: #1a201f; --color-gray-900: #111615; --color-gray-950: #0a0e0d;
+
+  --color-bill: #e8a317;
+
+  --shadow-sm: 0 1px 2px 0 rgb(17 22 21 / 0.04);
+  --shadow-pop: 0 1px 2px rgb(17 22 21 / 0.06), 0 12px 32px -8px rgb(17 22 21 / 0.22);
+
+  --animate-fade-in-up: fade-in-up 0.18s ease-out both;
+  --animate-fade-in-down: fade-in-down 0.16s ease-out both;
+  --animate-fadeIn: fade-in 0.16s ease-out both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in-down {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
+
+/* Chart colors (utils/palette.ts): eight categorical slots in a fixed order
+   that stays apart for color-blind readers, stepped separately for dark. */
+:root {
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+  --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+  --viz-red: #d83a3a; --viz-green: #178a4c;
+  --viz-invest: #4d60c0; --viz-ledger: #27805f;
+  --viz-grid: #e6eae8; --viz-axis: #66716e; --viz-muted: #98a29f; --viz-surface: #ffffff;
+  color-scheme: light;
+}
+.dark {
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+  --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+  --viz-red: #ef6b6b; --viz-green: #3fb878;
+  --viz-invest: #7a8bdb; --viz-ledger: #4fa687;
+  --viz-grid: #2a3230; --viz-axis: #97a19e; --viz-muted: #6d7775; --viz-surface: #1a201f;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  table { font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: default; }
+  /* One focus ring for keyboard users, whatever a component forgot */
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 2px;
+  }
+  .mode-ledger :where(a, button, summary, [tabindex]):focus-visible { outline-color: var(--color-emerald-500); }
+}
+
+/* The overview's duck rides the water */
+.duck-bob { animation: bob 5s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.5px); } }
+
+/* Recharts focuses its surface on click; the crosshair already shows where you are */
+.recharts-wrapper *:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* "Hide amounts": free text that may contain numbers (AI replies, journal
+   notes) is blurred; hover or focus reveals it. Structured numbers are
+   masked in React instead (utils/privacy.ts). */
+.privacy-on .privacy-blur {
+  filter: blur(6px);
+  transition: filter 0.15s;
+}
+.privacy-on .privacy-blur:hover,
+.privacy-on .privacy-blur:focus-within {
+  filter: none;
+}

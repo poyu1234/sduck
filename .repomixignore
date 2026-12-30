@@ -1,0 +1,28 @@
+# Keep packed output to the web app's source (see CLAUDE.md "Repomix 使用規則").
+# .gitignore already drops node_modules, dist, data/, .env.local.
+
+# iOS port: rarely touched, not part of web-app work
+sduck/
+sduck.xcodeproj/
+sduckTests/
+sduckUITests/
+
+# Generated or bulky, no logic
+package-lock.json
+public/
+docs/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.webp
+*.pdf
+*.db
+*.sqlite
+
+# Local-only
+.claude/
+.npm_cache/
+todo.md
